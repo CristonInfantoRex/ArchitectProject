@@ -1,0 +1,179 @@
+.projects {
+  background: var(--black);
+  padding: 2rem 2rem 5rem;
+}
+
+.projects__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.projects__heading {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.02em;
+}
+
+/* Wrapper to track mouse and hide native cursor */
+.projects__slider-wrapper {
+  position: relative;
+  cursor: none; /* Hide default cursor so custom one shows clearly */
+}
+
+/* Custom Cursor */
+.drag-cursor {
+  position: fixed;
+  width: 72px;
+  height: 72px;
+  background: #fff;
+  border-radius: 50%;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  pointer-events: none; /* Let clicks pass through to slider */
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.drag-cursor--dragging {
+  transform: translate(-50%, -50%) scale(0.85); /* Shrink slightly while dragging */
+}
+
+.projects__slider {
+  display: flex;
+  position: relative;
+  align-items: center; /* keep cards vertically perfectly aligned */
+  gap: 1.2rem;
+  overflow-x: hidden; /* Block all native scrollwheels and trackpad scrolling */
+  overflow-y: hidden; /* Lock vertical scrolling permanently */
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  touch-action: none; /* Block all native gestures, forcing pure JS dragging */
+  padding-bottom: 0.5rem; 
+  cursor: none; /* Use custom cursor */
+  
+  /* Scroll Snapping */
+  scroll-snap-type: x mandatory;
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.projects__slider::-webkit-scrollbar {
+  display: none;
+}
+
+.projects__slider--dragging {
+  scroll-snap-type: none; /* Disable snapping while actively dragging */
+  scroll-behavior: auto; /* Immediate 1:1 scroll without lag */
+}
+
+/* Cards */
+.project-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: none;
+  aspect-ratio: 4 / 3;
+  background: #111;
+  flex: 0 0 calc(33.333% - 0.8rem); 
+  min-width: 280px; 
+  user-select: none;
+  
+  /* Snap alignment */
+  scroll-snap-align: start;
+
+  /* Blur & Scale default for side cards */
+  filter: blur(4px) brightness(0.6);
+  transform: scale(0.80);
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), filter 0.5s ease, border-radius 0.5s ease;
+  will-change: transform, filter, border-radius; /* Hardware acceleration */
+}
+
+/* Active centered card */
+.project-card--active {
+  filter: blur(0px) brightness(1);
+  transform: scale(0.95); /* Reduced scale to lower height even further */
+  border-radius: 28px; /* Making the edges softly rounded */
+  z-index: 2;
+  box-shadow: 0 16px 50px rgba(0,0,0,0.6);
+}
+
+.project-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+  pointer-events: none; 
+}
+
+.projects__slider:not(.projects__slider--dragging) .project-card--active:hover .project-card__img {
+  transform: scale(1.06);
+}
+
+.project-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  transition: background 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none; 
+}
+
+.projects__slider:not(.projects__slider--dragging) .project-card--active.project-card--hovered .project-card__overlay {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.project-card__view {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.3s ease;
+}
+
+.projects__slider:not(.projects__slider--dragging) .project-card--active.project-card--hovered .project-card__view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-card__label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(transparent, rgba(0,0,0,0.7));
+  pointer-events: none;
+}
+
+.project-card__label span {
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 900px) {
+  .project-card {
+    flex: 0 0 calc(50% - 0.6rem);
+  }
+}
+
+@media (max-width: 560px) {
+  .project-card {
+    flex: 0 0 calc(100% - 1rem); /* slightly less than 100% so next card peeks */
+  }
+}
